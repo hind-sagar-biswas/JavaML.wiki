@@ -30,11 +30,11 @@ JavaML provides a clean, extensible, and easy-to-use set of machine learning mod
 
 ## Documentation Contents
 
-- [DataFrame & DataPoint](./DataFrame.md)
-- [Linear Regression](./LinearRegression.md)
-- [Logistic Regression](./LogisticRegression.md)
+- [DataFrame & DataPoint](./DataFrame-&-DataPoint.md)
+- [Linear Regression](./Linear-Regression.md)
+- [Logistic Regression](./Logistic-Regression.md)
 - [Perceptron](./Perceptron.md)
-- [MultiLayerPerceptron](./MLP.md)
+- [MultiLayerPerceptron](./Multi‐Layer-Perceptron.md)
 
 ---
 
