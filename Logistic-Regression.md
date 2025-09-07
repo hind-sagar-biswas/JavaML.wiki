@@ -1,20 +1,18 @@
-# Logistic Regression
-
-## Overview
+# Overview
 
 The `LogisticRegression` class in the JML library implements binary logistic regression using batch gradient descent. It supports configurable learning rate, number of iterations, probability prediction, and class label prediction. This document provides detailed documentation for all features, methods, and usage examples.
 
 ---
-
-## Class: LogisticRegression
-
-### Description
+ 
+# Class: LogisticRegression
+ 
+## Description
 
 Logistic regression is a linear model for binary classification. It learns a weight vector using gradient descent and predicts probabilities via the sigmoid function. Classifications are made using a 0.5 threshold.
 
 ---
-
-## Constructors
+ 
+# Constructors
 
 | Constructor                                                   | Description                                         |
 | ------------------------------------------------------------- | --------------------------------------------------- |
@@ -29,10 +27,10 @@ LogisticRegression lr2 = new LogisticRegression(0.05, 500);
 ```
 
 ---
-
-## Training
-
-### `fit(ArrayList<ArrayList<Double>> dataX, ArrayList<Double> dataY)`
+ 
+# Training
+ 
+## `fit(ArrayList<ArrayList<Double>> dataX, ArrayList<Double> dataY)`
 
 Train the logistic regression model on a dataset.
 
@@ -50,10 +48,10 @@ lr1.fit(dataX, dataY);
 ```
 
 ---
-
-## Prediction
-
-### `predict(ArrayList<Double> x)`
+ 
+# Prediction
+ 
+## `predict(ArrayList<Double> x)`
 
 Compute the probability estimate for a single feature vector.
 
@@ -64,8 +62,8 @@ Compute the probability estimate for a single feature vector.
 ```java
 double prob = lr1.predict(features);
 ```
-
-### `classify(ArrayList<Double> x)`
+ 
+## `classify(ArrayList<Double> x)`
 
 Classify a single feature vector using 0.5 threshold.
 
@@ -78,10 +76,10 @@ int label = lr1.classify(features);
 ```
 
 ---
-
-## Model Parameters
-
-### `getTheta()`
+ 
+# Model Parameters
+ 
+## `getTheta()`
 
 Get the learned parameter vector (including intercept term).
 
@@ -94,10 +92,10 @@ SimpleMatrix theta = lr1.getTheta();
 ```
 
 ---
-
-## String Representation
-
-### `toString()`
+ 
+# String Representation
+ 
+## `toString()`
 
 Get a human-readable summary of the model and parameters.
 
@@ -108,8 +106,8 @@ System.out.println(lr1);
 ```
 
 ---
-
-## Example: End-to-End Usage
+ 
+# Example: End-to-End Usage
 
 ```java
 // Create and configure logistic regression
@@ -132,8 +130,8 @@ System.out.println(lr);
 ```
 
 ---
-
-## Notes
+ 
+# Notes
 
 - All methods throw appropriate exceptions for invalid arguments or states.
 - Labels must be 0 or 1.

@@ -1,20 +1,18 @@
-# Perceptron Documentation
-
-## Overview
+# Overview
 
 The `Perceptron` class in the JML library implements the classic perceptron algorithm for binary classification with labels {-1, +1}. It supports configurable hyperparameters, weight initialization, shuffling, verbose logging, and model export/import. This document provides detailed documentation for all features, methods, and usage examples.
 
 ---
 
-## Class: Perceptron
+# Class: Perceptron
 
-### Description
+## Description
 
 The perceptron is a linear classifier for linearly separable data. It learns a weight vector using the perceptron learning rule and predicts binary labels.
 
 ---
 
-## Constructors
+# Constructors
 
 | Constructor                                                                                               | Description                                        |
 | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
@@ -37,9 +35,9 @@ Perceptron p5 = new Perceptron(0.0);
 
 ---
 
-## Hyperparameter Configuration
+# Hyperparameter Configuration
 
-### `randomizeWeights(int seed)`
+## `randomizeWeights(int seed)`
 
 Set a seed for random weight initialization. Must be called before `fit()`.
 
@@ -51,7 +49,7 @@ Set a seed for random weight initialization. Must be called before `fit()`.
 p1.randomizeWeights(42);
 ```
 
-### `verbose(Boolean verbose)`
+## `verbose(Boolean verbose)`
 
 Enable or disable verbose logging of weights after each epoch.
 
@@ -63,7 +61,7 @@ Enable or disable verbose logging of weights after each epoch.
 p1.verbose(true);
 ```
 
-### `shuffle(Boolean shuffle)`
+## `shuffle(Boolean shuffle)`
 
 Enable or disable shuffling of training data each epoch. Must be called before `fit()`.
 
@@ -75,7 +73,7 @@ Enable or disable shuffling of training data each epoch. Must be called before `
 p1.shuffle(true);
 ```
 
-### `withActivation(Activation act)`
+## `withActivation(Activation act)`
 
 Override the default activation function.
 
@@ -89,9 +87,9 @@ p1.withActivation(x -> x > 0 ? 1 : -1);
 
 ---
 
-## Training
+# Training
 
-### `fit(DataFrame df)`
+## `fit(DataFrame df)`
 
 Train the perceptron on a labeled dataset.
 
@@ -109,9 +107,9 @@ p1.fit(trainData);
 
 ---
 
-## Prediction
+# Prediction
 
-### `predict(double[] x)`
+## `predict(double[] x)`
 
 Predict the label (+1 or -1) for a feature vector.
 
@@ -123,7 +121,7 @@ Predict the label (+1 or -1) for a feature vector.
 int label = p1.predict(new double[]{1.0, 2.0, 3.0});
 ```
 
-### `predict(ArrayList<Double> x)`
+## `predict(ArrayList<Double> x)`
 
 Predict the label (+1 or -1) for a feature vector as ArrayList.
 
@@ -138,9 +136,9 @@ int label = p1.predict(features);
 
 ---
 
-## Evaluation
+# Evaluation
 
-### `score(DataFrame df)`
+## `score(DataFrame df)`
 
 Compute classification accuracy on a labeled dataset.
 
@@ -154,9 +152,9 @@ double acc = p1.score(testData);
 
 ---
 
-## Model Export/Import
+# Model Export/Import
 
-### `export(Path path)`
+## `export(Path path)`
 
 Export the model (as JSON) to a file.
 
@@ -168,7 +166,7 @@ Export the model (as JSON) to a file.
 p1.export(Paths.get("perceptron.json"));
 ```
 
-### `static importModel(Path path)`
+## `static importModel(Path path)`
 
 Import a model from a file.
 
@@ -182,9 +180,9 @@ Perceptron p2 = Perceptron.importModel(Paths.get("perceptron.json"));
 
 ---
 
-## DTO Conversion
+# DTO Conversion
 
-### `toDTO()`
+## `toDTO()`
 
 Convert the model to a DTO for serialization.
 
@@ -198,9 +196,9 @@ PerceptronDTO dto = p1.toDTO();
 
 ---
 
-## String Representation
+# String Representation
 
-### `toString()`
+## `toString()`
 
 Get a human-readable summary of the perceptron, including hyperparameters and weights.
 
@@ -212,7 +210,7 @@ System.out.println(p1);
 
 ---
 
-## Example: End-to-End Usage
+# Example: End-to-End Usage
 
 ```java
 // Create and configure a perceptron
@@ -240,7 +238,7 @@ Perceptron loaded = Perceptron.importModel(Paths.get("perceptron.json"));
 
 ---
 
-## Notes
+# Notes
 
 - All methods throw appropriate exceptions for invalid arguments or states.
 - The model is not thread-safe.

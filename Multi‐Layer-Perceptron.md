@@ -1,20 +1,18 @@
-# MultiLayerPerceptron
-
-## Overview
+# Overview
 
 The `MultiLayerPerceptron` (MLP) class in the JML library is a flexible, feed-forward neural network implementation for classification tasks. It supports custom architectures, various activation functions, loss functions, and training configurations. This document provides detailed documentation for all features, methods, and usage examples.
 
 ---
-
-## Class: MultiLayerPerceptron
-
-### Description
+ 
+# Class: MultiLayerPerceptron
+ 
+## Description
 
 The MLP is a fully-connected neural network supporting multiple hidden layers, custom activations, and manual training loop. It is designed for supervised learning tasks such as classification.
 
 ---
-
-## Constructors
+ 
+# Constructors
 
 | Constructor                                                                                         | Description                                                                                                     |
 | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -37,10 +35,10 @@ MultiLayerPerceptron mlp2 = new MultiLayerPerceptron(784, perceptrons, activatio
 ```
 
 ---
-
-## Layer Configuration
-
-### `layer(int perceptrons, String activation)`
+ 
+# Layer Configuration
+ 
+## `layer(int perceptrons, String activation)`
 
 Add a layer to the model. The first call connects from input, subsequent calls connect from previous layer.
 
@@ -60,10 +58,10 @@ mlp.layer(512, "relu")
 ```
 
 ---
-
-## Training Configuration
-
-### `configure(int epochs, int batchSize, double validationSplit)`
+ 
+# Training Configuration
+ 
+## `configure(int epochs, int batchSize, double validationSplit)`
 
 Set training hyperparameters.
 
@@ -82,10 +80,10 @@ mlp.configure(30, 64, 0.1); // 30 epochs, batch size 64, 10% validation
 ```
 
 ---
-
-## Loss Functions
-
-### `lossGradient(String lossGradient)`
+ 
+# Loss Functions
+ 
+## `lossGradient(String lossGradient)`
 
 Set the loss gradient function by name (e.g., "softmaxCrossEntropy").
 
@@ -96,8 +94,8 @@ Set the loss gradient function by name (e.g., "softmaxCrossEntropy").
 ```java
 mlp.lossGradient("softmaxCrossEntropy");
 ```
-
-### `loss(String lossFunction)`
+ 
+## `loss(String lossFunction)`
 
 Set the loss function by name (e.g., "mse", "sse").
 
@@ -110,10 +108,10 @@ mlp.loss("mse");
 ```
 
 ---
-
-## Training
-
-### `fit(DataFrame data)`
+ 
+# Training
+ 
+## `fit(DataFrame data)`
 
 Train the model on the provided data.
 
@@ -128,10 +126,10 @@ mlp.fit(trainData);
 ```
 
 ---
-
-## Prediction & Evaluation
-
-### `predict(double[] features)`
+ 
+# Prediction & Evaluation
+ 
+## `predict(double[] features)`
 
 Predict the output for a single feature vector.
 
@@ -142,8 +140,8 @@ Predict the output for a single feature vector.
 ```java
 double[] prediction = mlp.predict(new double[]{...});
 ```
-
-### `predict(DataFrame data)`
+ 
+## `predict(DataFrame data)`
 
 Predict outputs for all rows in a DataFrame.
 
@@ -154,8 +152,8 @@ Predict outputs for all rows in a DataFrame.
 ```java
 double[][] preds = mlp.predict(testData);
 ```
-
-### `score(DataFrame data)`
+ 
+## `score(DataFrame data)`
 
 Compute accuracy (or other metric) on a DataFrame.
 
@@ -168,10 +166,10 @@ double acc = mlp.score(testData);
 ```
 
 ---
-
-## Model Export/Import
-
-### `export(Path path)`
+ 
+# Model Export/Import
+ 
+## `export(Path path)`
 
 Export the model configuration and weights to a file.
 
@@ -180,8 +178,8 @@ Export the model configuration and weights to a file.
 ```java
 mlp.export(Paths.get("mlp_model.json"));
 ```
-
-### `static importModel(Path path)`
+ 
+## `static importModel(Path path)`
 
 Import a model from a file.
 
@@ -192,10 +190,10 @@ MultiLayerPerceptron mlp = MultiLayerPerceptron.importModel(Paths.get("mlp_model
 ```
 
 ---
-
-## DTO Conversion
-
-### `toDTO()`
+ 
+# DTO Conversion
+ 
+## `toDTO()`
 
 Convert the model to a DTO for serialization.
 
@@ -206,8 +204,8 @@ MLPModelDTO dto = mlp.toDTO();
 ```
 
 ---
-
-## Example: End-to-End Usage
+ 
+# Example: End-to-End Usage
 
 ```java
 // Create and configure an MLP
@@ -236,8 +234,8 @@ MultiLayerPerceptron loaded = MultiLayerPerceptron.importModel(Paths.get("mlp_mo
 ```
 
 ---
-
-## Supported Activation Functions
+ 
+# Supported Activation Functions
 
 - `relu`
 - `sigmoid`
@@ -248,16 +246,16 @@ MultiLayerPerceptron loaded = MultiLayerPerceptron.importModel(Paths.get("mlp_mo
 - `elu` (optionally with alpha)
 
 ---
-
-## Supported Loss Functions
+ 
+# Supported Loss Functions
 
 - `mse` (mean squared error)
 - `sse` (sum squared error)
 - `softmaxCrossEntropy` (for classification)
 
 ---
-
-## Notes
+ 
+# Notes
 
 - All methods throw appropriate exceptions for invalid arguments or states.
 - The model is not thread-safe.

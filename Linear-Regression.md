@@ -1,6 +1,4 @@
-# Linear Regression
-
-## Overview
+# Overview
 
 The JML library provides multiple linear regression implementations:
 
@@ -12,14 +10,14 @@ The JML library provides multiple linear regression implementations:
 This document covers all features, methods, and usage examples for these classes.
 
 ---
-
-## LinearRegression (Factory)
-
-### Description
+ 
+# LinearRegression (Factory)
+ 
+## Description
 
 The `LinearRegression` class provides static factory methods to create different regression models.
-
-### Methods
+ 
+## Methods
 
 | Method                                              | Description                                   |
 | --------------------------------------------------- | --------------------------------------------- |
@@ -36,14 +34,14 @@ LinearRegressionMultiVar multi = LinearRegression.multi();
 ```
 
 ---
-
-## LinearRegressionGD (Batch Gradient Descent)
-
-### Description
+ 
+# LinearRegressionGD (Batch Gradient Descent)
+ 
+## Description
 
 Implements multivariate linear regression using batch gradient descent. Supports fitting, prediction, and parameter retrieval.
-
-### Constructors
+ 
+## Constructors
 
 | Constructor                                                   | Description                                         |
 | ------------------------------------------------------------- | --------------------------------------------------- |
@@ -55,8 +53,8 @@ Implements multivariate linear regression using batch gradient descent. Supports
 ```java
 LinearRegressionGD gd = new LinearRegressionGD(0.01, 1000);
 ```
-
-### Methods
+ 
+## Methods
 
 | Method                                                             | Description                               |
 | ------------------------------------------------------------------ | ----------------------------------------- |
@@ -82,20 +80,20 @@ System.out.println(gd);
 ```
 
 ---
-
-## LinearRegressionOLS (Ordinary Least Squares, Univariate)
-
-### Description
+ 
+# LinearRegressionOLS (Ordinary Least Squares, Univariate)
+ 
+## Description
 
 Implements simple linear regression (one feature) using ordinary least squares.
-
-### Constructors
+ 
+## Constructors
 
 | Constructor             | Description          |
 | ----------------------- | -------------------- |
 | `LinearRegressionOLS()` | Default constructor. |
-
-### Methods
+ 
+## Methods
 
 | Method                                                  | Description                         |
 | ------------------------------------------------------- | ----------------------------------- |
@@ -123,20 +121,20 @@ System.out.println(ols);
 ```
 
 ---
-
-## LinearRegressionMultiVar (Matrix OLS, Multivariate)
-
-### Description
+ 
+# LinearRegressionMultiVar (Matrix OLS, Multivariate)
+ 
+## Description
 
 Implements multivariate linear regression using matrix algebra (ordinary least squares).
-
-### Constructors
+ 
+## Constructors
 
 | Constructor                  | Description          |
 | ---------------------------- | -------------------- |
 | `LinearRegressionMultiVar()` | Default constructor. |
-
-### Methods
+ 
+## Methods
 
 | Method                                                             | Description                          |
 | ------------------------------------------------------------------ | ------------------------------------ |
@@ -162,8 +160,8 @@ System.out.println(multi);
 ```
 
 ---
-
-## Example: End-to-End Usage
+ 
+# Example: End-to-End Usage
 
 ```java
 // Multivariate regression with gradient descent
@@ -186,8 +184,8 @@ System.out.println(multi);
 ```
 
 ---
-
-## Notes
+ 
+# Notes
 
 - All methods throw appropriate exceptions for invalid arguments or states.
 - For more details, see the source code and Javadoc comments.

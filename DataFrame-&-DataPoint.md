@@ -1,25 +1,23 @@
-# DataFrame & DataPoints
-
-## Overview
+# Overview
 
 This document provides comprehensive documentation for the `DataFrame` and `DataPoint` classes in the JML (Java Machine Learning) library. These classes are designed to facilitate efficient storage, manipulation, and iteration of machine learning datasets in Java.
 
 ---
-
-## DataPoint
-
-### Description
+ 
+# DataPoint
+ 
+## Description
 
 `DataPoint` represents a single data sample, containing a feature vector and a label. It is used as the atomic unit for iteration in a `DataFrame`.
-
-#### Fields
+ 
+### Fields
 
 | Field    | Type     | Description    |
 | -------- | -------- | -------------- |
 | features | double[] | Feature vector |
 | label    | double   | Label value    |
-
-#### Constructor
+ 
+### Constructor
 
 ```java
 public DataPoint(double[] features, double label)
@@ -29,8 +27,8 @@ public DataPoint(double[] features, double label)
 
 - `features`: Feature vector (double array)
 - `label`: Label value (double)
-
-#### Example
+ 
+### Example
 
 ```java
 double[] features = {1.0, 2.0, 3.0};
@@ -39,21 +37,21 @@ DataPoint dp = new DataPoint(features, label);
 ```
 
 ---
-
-## DataFrame
-
-### Description
+ 
+# DataFrame
+ 
+## Description
 
 `DataFrame` is a 2D structure for storing features and labels for machine learning datasets. It supports efficient row-wise operations, batch processing, shuffling, splitting, and implements `Iterable<DataPoint>` for easy iteration.
-
-### Constructors
+ 
+## Constructors
 
 | Constructor                                 | Description                                                                |
 | ------------------------------------------- | -------------------------------------------------------------------------- |
 | `DataFrame(int featureCount)`               | Create a DataFrame with a given number of features and default capacity.   |
 | `DataFrame(int featureCount, int capacity)` | Create a DataFrame with a given number of features and specified capacity. |
-
-#### Example
+ 
+### Example
 
 ```java
 DataFrame df = new DataFrame(3); // 3 features, default capacity
@@ -61,10 +59,10 @@ DataFrame df2 = new DataFrame(2, 100); // 2 features, capacity 100
 ```
 
 ---
-
-### Core Methods
-
-#### Adding Data
+ 
+## Core Methods
+ 
+### Adding Data
 
 | Method                                                                 | Description                                               |
 | ---------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -92,8 +90,8 @@ df.add(df2);
 ```
 
 ---
-
-#### Removing and Dropping
+ 
+### Removing and Dropping
 
 | Method              | Description                                 |
 | ------------------- | ------------------------------------------- |
@@ -110,8 +108,8 @@ df.clear(); // Remove all data
 ```
 
 ---
-
-#### Accessors
+ 
+### Accessors
 
 | Method                      | Description                                             |
 | --------------------------- | ------------------------------------------------------- |
@@ -139,8 +137,8 @@ double[] row = df.get(0);
 ```
 
 ---
-
-#### Copying and Cloning
+ 
+### Copying and Cloning
 
 | Method       | Description                           |
 | ------------ | ------------------------------------- |
@@ -155,8 +153,8 @@ DataFrame clone = df.clone();
 ```
 
 ---
-
-#### Batching, Shuffling, and Splitting
+ 
+### Batching, Shuffling, and Splitting
 
 | Method                                           | Description                         |
 | ------------------------------------------------ | ----------------------------------- |
@@ -179,8 +177,8 @@ for (DataFrame b : df.iterateBatches(5)) {
 ```
 
 ---
-
-#### Trimming and Head/Tail
+ 
+### Trimming and Head/Tail
 
 | Method         | Description                      |
 | -------------- | -------------------------------- |
@@ -199,8 +197,8 @@ DataFrame last3 = df.tail(3);
 ```
 
 ---
-
-#### Statistics and Summary
+ 
+### Statistics and Summary
 
 | Method              | Description                            |
 | ------------------- | -------------------------------------- |
@@ -216,8 +214,8 @@ System.out.println(stats);
 ```
 
 ---
-
-#### Iteration
+ 
+### Iteration
 
 `DataFrame` implements `Iterable<DataPoint>`, so you can iterate over rows as `DataPoint` objects:
 
@@ -230,8 +228,8 @@ for (DataPoint dp : df) {
 ```
 
 ---
-
-### Other Methods
+ 
+## Other Methods
 
 | Method             | Description                  |
 | ------------------ | ---------------------------- |
@@ -240,8 +238,8 @@ for (DataPoint dp : df) {
 | `toString()`       | String preview of DataFrame. |
 
 ---
-
-## Usage Example: End-to-End
+ 
+# Usage Example: End-to-End
 
 ```java
 // Create a DataFrame with 2 features
@@ -264,8 +262,8 @@ DataFrame test = split[1];
 ```
 
 ---
-
-## Notes
+ 
+# Notes
 
 - All methods throw appropriate exceptions for invalid arguments (e.g., nulls, out-of-bounds, mismatched shapes).
 - `DataFrame` is not thread-safe.
